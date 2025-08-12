@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cutesy Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #ffe6f0, #e0f7fa);
+        font-family: 'Quicksand', sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 3rem;
+        color: #ff80ab;
+        margin-top: 40px;
+        text-shadow: 0px 4px 10px rgba(255, 182, 193, 0.4);
+    }
+    .calculator {
+        background: white;
+        display: inline-block;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+    input {
+        width: 220px;
+        height: 50px;
+        font-size: 1.5rem;
+        text-align: right;
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid #ffd6e0;
+        outline: none;
+        margin-bottom: 15px;
+        background: #fffafc;
+    }
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 55px);
+        gap: 10px;
+    }
+    button {
+        height: 50px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.2rem;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+        font-family: 'Pacifico', cursive;
+    }
+    button:hover {
+        transform: scale(1.05);
+    }
+    .number { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+    .operator { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+    .clear { background: linear-gradient(135deg, #ff9a9e, #fecfef); }
+    .equal { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+</style>
+</head>
+<body>
+
+<h1>🧮 Calculator</h1>
+
+<div class="calculator">
+    <input type="text" id="calcInput">
+    <div class="buttons">
+        <button class="number" onclick="appendValue('7')">7</button>
+        <button class="number" onclick="appendValue('8')">8</button>
+        <button class="number" onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+
+        <button class="number" onclick="appendValue('4')">4</button>
+        <button class="number" onclick="appendValue('5')">5</button>
+        <button class="number" onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button class="number" onclick="appendValue('1')">1</button>
+        <button class="number" onclick="appendValue('2')">2</button>
+        <button class="number" onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button class="number" onclick="appendValue('0')">0</button>
+        <button class="number" onclick="appendValue('.')">.</button>
+        <button class="equal" onclick="calculateResult()">=</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button class="clear" style="grid-column: span 4;" onclick="clearCalc()">Clear</button>
+    </div>
+</div>
+
+<script>
+  window.onload = () => {
+    document.getElementById('calcInput').focus();
+};
+function appendValue(value) {
+    document.getElementById('calcInput').value += value;
+}
+
+function calculateResult() {
+    const input = document.getElementById('calcInput');
+    try {
+        input.value = eval(input.value) || '';
+    } catch {
+        input.value = 'Error';
+    }
+}
+
+// Keyboard input support
+document.addEventListener('keydown', function(event) {
+    event.preventDefault(); // stops the browser from doing its default action
+    const input = document.getElementById('calcInput');
+
+    if ((event.key >= '0' && event.key <= '9') || "+-*/.".includes(event.key)) {
+        input.value += event.key;
+    } else if (event.key === 'Enter' || event.key === '=') {
+        calculateResult();
+    } else if (event.key === 'Escape') {
+        clearCalc();
+    } else if (event.key === 'Backspace') {
+        input.value = input.value.slice(0, -1);
+    }
+});
+
+function clearCalc() {
+    document.getElementById('calcInput').value = '';
+}
+
+
+</script>
+
+
+</body>
+</html>
+
+

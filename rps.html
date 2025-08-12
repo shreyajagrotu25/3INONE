@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cutesy Rock-Paper-Scissors</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #ffe6f0, #e0f7fa);
+        font-family: 'Quicksand', sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 3rem;
+        color: #ff80ab;
+        margin-top: 40px;
+        text-shadow: 0px 4px 10px rgba(255, 182, 193, 0.4);
+    }
+    .buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    button {
+        border: none;
+        border-radius: 25px;
+        padding: 12px 20px;
+        font-size: 1.2rem;
+        color: white;
+        font-family: 'Pacifico', cursive;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease;
+    }
+    button:hover {
+        transform: scale(1.1);
+    }
+    .rock { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+    .paper { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+    .scissors { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+    #rpsResult {
+        margin-top: 30px;
+        font-size: 1.4rem;
+        color: #ff80ab;
+        font-family: 'Quicksand', sans-serif;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    #rpsResult.show {
+        opacity: 1;
+        transform: scale(1);
+    }
+</style>
+</head>
+<body>
+
+<h1>✊✋✌ Let's Play!</h1>
+
+<div class="buttons">
+    <button class="rock" onclick="play('rock')">✊ Rock</button>
+    <button class="paper" onclick="play('paper')">✋ Paper</button>
+    <button class="scissors" onclick="play('scissors')">✌ Scissors</button>
+</div>
+
+<p id="rpsResult"></p>
+
+<script>
+function play(userChoice) {
+    const choices = ['rock', 'paper', 'scissors'];
+    const compChoice = choices[Math.floor(Math.random() * 3)];
+    let result = '';
+    if (userChoice === compChoice) {
+        result = "It's a tie! 🤝";
+    } else if (
+        (userChoice === 'rock' && compChoice === 'scissors') ||
+        (userChoice === 'paper' && compChoice === 'rock') ||
+        (userChoice === 'scissors' && compChoice === 'paper')
+    ) {
+        result = "You win! 🎉";
+    } else {
+        result = "You lose! 😢";
+    }
+
+    const resultEl = document.getElementById('rpsResult');
+    resultEl.innerText = `You chose ${userChoice} 💖 Computer chose ${compChoice}. ${result}`;
+    resultEl.classList.remove('show');
+    setTimeout(() => resultEl.classList.add('show'), 50);
+}
+</script>
+
+</body>
+</html>
